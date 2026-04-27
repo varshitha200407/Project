@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="container mt-4">
+  <h3>Company Registration</h3>
+  <form method="post">
+    <div class="mb-2"><input class="form-control" name="name" placeholder="Company Name" required></div>
+    <div class="mb-2"><input class="form-control" name="email" placeholder="Company Email" required></div>
+    <div class="mb-2"><input class="form-control" name="website" placeholder="Website (example.com)" required></div>
+    <div class="mb-2"><input class="form-control" name="location" placeholder="Location"></div>
+    <div class="mb-2"><input class="form-control" name="hr_name" placeholder="HR Name"></div>
+    <div class="mb-2"><input class="form-control" name="hr_email" placeholder="HR Email"></div>
+    <div class="mb-2"><input class="form-control" name="hr_phone" placeholder="HR Phone"></div>
+    <div class="mb-2"><input type="password" class="form-control" name="password" placeholder="Set a password (for company login)"></div>
+    <button class="btn btn-primary">Register Company</button>
+  </form>
+</div>
+{% endblock %}

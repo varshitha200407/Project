@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Register</title>
+    <link rel="stylesheet" href="static/style.css">
+</head>
+<body>
+
+<h2>Student Registration</h2>
+
+<form id="registerForm">
+    <label>Name:</label>
+    <input id="name" type="text" required><br>
+
+    <label>Email:</label>
+    <input id="email" type="email" required><br>
+
+    <label>Department:</label>
+    <input id="dept" type="text"><br>
+
+    <label>Phone:</label>
+    <input id="phone" type="text"><br>
+
+    <button type="submit">Register</button>
+</form>
+
+<a href="index.html">Back</a>
+
+<script>
+document.getElementById('registerForm').addEventListener('submit', function(e){
+    e.preventDefault();
+    const name = document.getElementById('name').value.trim();
+    const email = document.getElementById('email').value.trim().toLowerCase();
+    const dept = document.getElementById('dept').value.trim();
+    const phone = document.getElementById('phone').value.trim();
+
+    if(!email){
+        alert('Please enter a valid email');
+        return;
+    }
+
+    // store a single user record for this simple demo
+    const user = { name, email, dept, phone };
+    localStorage.setItem('pms_user', JSON.stringify(user));
+
+    // after registration, go to login page
+    window.location.href = 'login.html';
+});
+</script>
+
+</body>
+</html>

@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="container mt-4">
+  <h3>Company Dashboard</h3>
+  <p>Name: {{ company.name }}</p>
+  <p>Status: {{ company.status }}</p>
+  <p>Trust Score: {{ company.trust_score }}</p>
+  <a class="btn btn-primary" href="/company/{{ company.id }}/add_job">Add Job</a>
+</div>
+{% endblock %}

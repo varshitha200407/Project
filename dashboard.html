@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Dashboard</title>
+    <link rel="stylesheet" href="static/style.css">
+</head>
+<body>
+
+<h2>Student Dashboard</h2>
+
+<div class="container">
+    <a href="jobs.html">View Jobs</a>
+    <a href="apply.html">Apply Job</a>
+    <a href="#" id="logout">Logout</a>
+</div>
+
+<script>
+// protect dashboard: require logged-in flag
+if(localStorage.getItem('pms_logged_in') !== 'true'){
+    window.location.href = 'login.html';
+}
+
+document.getElementById('logout').addEventListener('click', function(e){
+    e.preventDefault();
+    localStorage.removeItem('pms_logged_in');
+    localStorage.removeItem('pms_current_user');
+    window.location.href = 'index.html';
+});
+</script>
+
+</body>
+</html>

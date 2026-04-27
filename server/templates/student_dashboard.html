@@ -1,0 +1,8 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="container mt-4">
+  <h3>Student Dashboard</h3>
+  <p>Welcome, {{ session.student_name }}</p>
+  <a class="btn btn-primary" href="/jobs">View Jobs</a>
+</div>
+{% endblock %}

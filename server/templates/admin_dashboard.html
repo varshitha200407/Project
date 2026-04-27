@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="container mt-4">
+  <h3>Admin - Companies</h3>
+  <table class="table">
+    <thead><tr><th>ID</th><th>Name</th><th>Status</th><th>Trust</th><th>Actions</th></tr></thead>
+    <tbody>
+      {% for c in companies %}
+      <tr>
+        <td>{{ c.id }}</td>
+        <td>{{ c.name }}</td>
+        <td>{{ c.status }}</td>
+        <td>{{ c.trust_score }}</td>
+        <td>
+          <a class="btn btn-success btn-sm" href="/admin/company/{{ c.id }}/set_status/Approved">Approve</a>
+          <a class="btn btn-danger btn-sm" href="/admin/company/{{ c.id }}/set_status/Rejected">Reject</a>
+        </td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+  <a class="btn btn-secondary" href="/admin/applications">View Applications</a>
+</div>
+{% endblock %}
